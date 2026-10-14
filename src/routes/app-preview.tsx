@@ -455,7 +455,7 @@ function NotificationShade() {
   ];
 
   return (
-    <div className="absolute inset-x-0 top-0 z-10 space-y-2 rounded-b-[1.6rem] bg-md-surface-container-high/95 p-3 backdrop-blur">
+    <div className="absolute inset-x-0 top-[27px] z-10 space-y-2 rounded-b-[1.6rem] bg-md-surface-container-high/95 p-3 backdrop-blur">
       <p className="px-1 text-[10px] font-semibold text-md-on-surface-variant">
         알림
       </p>
