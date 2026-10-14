@@ -14,7 +14,7 @@
 
     <application
         android:label="해시스냅 통화 업로드"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@android:drawable/sym_action_call"
         android:allowBackup="false"
         android:supportsRtl="true"
         android:theme="@style/Theme.CallUpload">
@@ -25,6 +25,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- QR 코드로 설정: callupload://setup?url=https://crm...&token=xxx -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="callupload" android:host="setup" />
             </intent-filter>
         </activity>
 
