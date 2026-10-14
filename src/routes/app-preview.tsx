@@ -233,6 +233,7 @@ function PhoneFrame({
         <StatusBar />
         <div className="flex-1 overflow-hidden px-4">{children}</div>
         <NavBar />
+        {overlay && <div className="absolute inset-0 z-[5] bg-md-device/70" />}
         {overlay}
       </div>
     </div>
