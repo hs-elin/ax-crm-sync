@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   PhoneCall,
@@ -97,7 +97,19 @@ function GuidePage() {
             <PhoneCall className="h-5 w-5" />
             <span className="text-sm font-semibold tracking-wide">해시스냅 법인폰</span>
           </div>
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-foreground">
+          <nav className="mt-5 flex flex-wrap gap-2 text-sm">
+            <span className="rounded-full bg-primary px-3 py-1.5 font-semibold text-primary-foreground">
+              설치 안내
+            </span>
+            <Link
+              to="/app-preview"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <Smartphone className="h-3.5 w-3.5" />
+              앱 화면 미리보기
+            </Link>
+          </nav>
+          <h1 className="mt-6 text-3xl font-bold leading-tight text-foreground">
             통화가 끝나면
             <br />
             녹음이 CRM으로 자동 전송
@@ -164,6 +176,13 @@ function GuidePage() {
               찍으면 주소와 토큰이 자동으로 입력됩니다.
             </p>
           </div>
+          <Link
+            to="/app-preview"
+            className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            <Smartphone className="h-4 w-4" />
+            이 화면이 어떻게 보이는지 미리보기
+          </Link>
         </Step>
 
         <Step n={4} title="이후 동작 (자동)">

@@ -33,6 +33,17 @@
   --color-success-foreground: var(--success-foreground);
   --color-step: var(--step);
   --color-step-foreground: var(--step-foreground);
+  --color-md-device: var(--md-device);
+  --color-md-surface: var(--md-surface);
+  --color-md-surface-container: var(--md-surface-container);
+  --color-md-surface-container-high: var(--md-surface-container-high);
+  --color-md-on-surface: var(--md-on-surface);
+  --color-md-on-surface-variant: var(--md-on-surface-variant);
+  --color-md-primary: var(--md-primary);
+  --color-md-on-primary: var(--md-on-primary);
+  --color-md-outline: var(--md-outline);
+  --color-md-error: var(--md-error);
+  --color-md-success: var(--md-success);
 }
 
 :root {
@@ -60,6 +71,17 @@
   --success-foreground: oklch(0.16 0.03 200);
   --step: oklch(0.28 0.06 200);
   --step-foreground: oklch(0.85 0.08 165);
+  --md-device: oklch(0.13 0.012 285);
+  --md-surface: oklch(0.17 0.012 285);
+  --md-surface-container: oklch(0.215 0.014 285);
+  --md-surface-container-high: oklch(0.25 0.016 285);
+  --md-on-surface: oklch(0.92 0.006 285);
+  --md-on-surface-variant: oklch(0.76 0.012 285);
+  --md-primary: oklch(0.8 0.09 300);
+  --md-on-primary: oklch(0.26 0.05 300);
+  --md-outline: oklch(0.56 0.012 285);
+  --md-error: oklch(0.72 0.15 20);
+  --md-success: oklch(0.75 0.13 160);
 }
 
 @layer base {
