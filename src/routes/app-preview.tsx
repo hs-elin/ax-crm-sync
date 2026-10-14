@@ -184,7 +184,7 @@ function AppPreviewPage() {
 
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
           <div className="flex justify-center lg:sticky lg:top-6">
-            <PhoneFrame>
+            <PhoneFrame overlay={tab === "notify" ? <NotificationShade /> : null}>
               <AppScreen key={tab} tab={tab} />
             </PhoneFrame>
           </div>
@@ -220,13 +220,20 @@ function AppPreviewPage() {
   );
 }
 
-function PhoneFrame({ children }: { children: React.ReactNode }) {
+function PhoneFrame({
+  children,
+  overlay,
+}: {
+  children: React.ReactNode;
+  overlay?: React.ReactNode;
+}) {
   return (
     <div className="w-full max-w-[340px] rounded-[2.6rem] border border-border bg-md-device p-2.5 shadow-2xl">
       <div className="relative flex h-[600px] flex-col overflow-hidden rounded-[2.1rem] bg-md-surface">
         <StatusBar />
         <div className="flex-1 overflow-hidden px-4">{children}</div>
         <NavBar />
+        {overlay}
       </div>
     </div>
   );
@@ -234,7 +241,7 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
 
 function StatusBar() {
   return (
-    <div className="flex items-center justify-between px-5 pb-1 pt-3 text-[10px] font-semibold text-md-on-surface">
+    <div className="relative z-30 flex items-center justify-between bg-md-surface px-5 pb-1 pt-3 text-[10px] font-semibold text-md-on-surface">
       <span>15:08</span>
       <span className="flex items-center gap-1.5">
         <Signal className="h-3 w-3" />
@@ -455,7 +462,7 @@ function NotificationShade() {
   ];
 
   return (
-    <div className="absolute inset-x-0 top-[27px] z-10 space-y-2 rounded-b-[1.6rem] bg-md-surface-container-high/95 p-3 backdrop-blur">
+    <div className="absolute inset-x-0 top-[30px] z-10 space-y-2 rounded-b-[1.6rem] bg-md-surface-container-high/95 p-3 backdrop-blur">
       <p className="px-1 text-[10px] font-semibold text-md-on-surface-variant">
         알림
       </p>
