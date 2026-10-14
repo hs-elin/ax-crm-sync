@@ -14,11 +14,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.hashsnap.callupload.Settings.baseUrl
 import com.hashsnap.callupload.Settings.enabled
 import com.hashsnap.callupload.Settings.isConfigured
@@ -27,8 +28,6 @@ import com.hashsnap.callupload.data.UploadDb
 import com.hashsnap.callupload.data.UploadRecord
 import com.hashsnap.callupload.watch.UploadScheduler
 import com.hashsnap.callupload.watch.WatcherService
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
