@@ -333,7 +333,6 @@ function AppScreen({ tab }: { tab: TabId }) {
         ))}
       </div>
 
-      {tab === "notify" && <NotificationShade />}
     </div>
   );
 }
