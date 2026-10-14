@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">해시스냅 통화 업로드</string>
+    <string name="channel_status">업로드 상태</string>
+</resources>
