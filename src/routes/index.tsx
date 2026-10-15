@@ -108,6 +108,13 @@ function GuidePage() {
               <Smartphone className="h-3.5 w-3.5" />
               앱 화면 미리보기
             </Link>
+            <Link
+              to="/download"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <Download className="h-3.5 w-3.5" />
+              앱 다운로드 · QR
+            </Link>
           </nav>
           <h1 className="mt-6 text-3xl font-bold leading-tight text-foreground">
             통화가 끝나면
