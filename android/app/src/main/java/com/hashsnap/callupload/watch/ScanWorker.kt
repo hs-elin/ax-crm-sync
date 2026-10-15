@@ -6,6 +6,7 @@ import androidx.work.WorkerParameters
 import com.hashsnap.callupload.FileNameParser
 import com.hashsnap.callupload.Settings.enabled
 import com.hashsnap.callupload.Settings.isConfigured
+import com.hashsnap.callupload.Settings.startedAt
 import com.hashsnap.callupload.data.UploadDb
 import com.hashsnap.callupload.data.UploadRecord
 import com.hashsnap.callupload.upload.Uploader
@@ -34,13 +35,15 @@ class ScanWorker(
         if (!context.enabled || !context.isConfigured()) return@withContext Result.success()
 
         val dao = UploadDb.get(context).dao()
+        val startedAt = context.startedAt
 
-        // 1) 폴더 스캔 → 새 파일 등록
+        // 1) 폴더 스캔 → 새 파일 등록 (설정 시점 이전 녹음은 제외)
         for (dirPath in RECORDING_DIRS) {
             val dir = File(dirPath)
             if (!dir.exists()) continue
             dir.listFiles { f -> f.isFile && f.extension.equals("m4a", true) }
                 ?.forEach { file ->
+                    if (file.lastModified() < startedAt) return@forEach
                     if (dao.find(file.absolutePath) == null) {
                         val parsed = FileNameParser.parse(file.name)
                         dao.insert(
@@ -58,7 +61,10 @@ class ScanWorker(
 
         // 2) 대기 중인 파일 업로드
         for (record in dao.pending()) {
+            // 스위치가 꺼지면 즉시 중단
+            if (!context.enabled) return@withContext Result.success()
             val file = File(record.filePath)
+            if (file.exists() && file.lastModified() < startedAt) continue
             if (!file.exists() || file.length() == 0L) {
                 dao.update(record.filePath, "failed", record.attempts + 1, "파일 없음", System.currentTimeMillis())
                 continue
