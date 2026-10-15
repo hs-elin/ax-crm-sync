@@ -2,6 +2,7 @@ package com.hashsnap.callupload
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -36,11 +37,20 @@ class MainActivity : ComponentActivity() {
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    /** Android 10 이하: 저장소 읽기 권한 */
+    private val storagePermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) UploadScheduler.scanNow(this)
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         handleSetupLink(intent)
         if (Build.VERSION.SDK_INT >= 33) {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        if (Build.VERSION.SDK_INT < 30 && !hasFileAccess()) {
+            storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
         }
         setContent { MaterialTheme { AppScreen() } }
     }
@@ -65,7 +75,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun hasFileAccess(): Boolean =
-        if (Build.VERSION.SDK_INT >= 30) Environment.isExternalStorageManager() else true
+        if (Build.VERSION.SDK_INT >= 30) {
+            Environment.isExternalStorageManager()
+        } else {
+            checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) ==
+                PackageManager.PERMISSION_GRANTED
+        }
 
     private fun ignoresBattery(): Boolean =
         getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
@@ -78,6 +93,8 @@ class MainActivity : ComponentActivity() {
                     Uri.parse("package:$packageName"),
                 ),
             )
+        } else {
+            storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
         }
     }
 

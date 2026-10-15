@@ -27,6 +27,7 @@ class ScanWorker(
         val RECORDING_DIRS = listOf(
             "/sdcard/Recordings/Call",
             "/sdcard/Recordings",
+            "/sdcard/Call",
         )
     }
 
