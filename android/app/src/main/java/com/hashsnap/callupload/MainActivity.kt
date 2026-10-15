@@ -23,7 +23,9 @@ import kotlinx.coroutines.withContext
 import com.hashsnap.callupload.Settings.baseUrl
 import com.hashsnap.callupload.Settings.enabled
 import com.hashsnap.callupload.Settings.isConfigured
+import com.hashsnap.callupload.Settings.markStartedIfNeeded
 import com.hashsnap.callupload.Settings.token
+import androidx.work.WorkManager
 import com.hashsnap.callupload.data.UploadDb
 import com.hashsnap.callupload.data.UploadRecord
 import com.hashsnap.callupload.watch.UploadScheduler
@@ -55,6 +57,7 @@ class MainActivity : ComponentActivity() {
         if (data.scheme == "callupload" && data.host == "setup") {
             data.getQueryParameter("url")?.let { baseUrl = it }
             data.getQueryParameter("token")?.let { token = it }
+            markStartedIfNeeded()
             enabled = true
             UploadScheduler.schedule(this)
             WatcherService.start(this)
@@ -132,6 +135,7 @@ class MainActivity : ComponentActivity() {
                     Button(onClick = {
                         baseUrl = url
                         token = tok
+                        markStartedIfNeeded()
                         enabled = true
                         on = true
                         UploadScheduler.schedule(this@MainActivity)
@@ -154,8 +158,14 @@ class MainActivity : ComponentActivity() {
                     Switch(checked = on, onCheckedChange = {
                         on = it
                         enabled = it
-                        if (it) WatcherService.start(this@MainActivity)
-                        else stopService(Intent(this@MainActivity, WatcherService::class.java))
+                        if (it) {
+                            UploadScheduler.schedule(this@MainActivity)
+                            UploadScheduler.scanNow(this@MainActivity)
+                            WatcherService.start(this@MainActivity)
+                        } else {
+                            WorkManager.getInstance(this@MainActivity).cancelAllWork()
+                            stopService(Intent(this@MainActivity, WatcherService::class.java))
+                        }
                     })
                 }
 
