@@ -112,3 +112,26 @@
   overflow-x: auto;
   white-space: pre;
 }
+
+@utility glow-grid {
+  background-image:
+    linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+@utility accent-glow {
+  box-shadow:
+    0 0 24px oklch(0.75 0.18 160 / 35%),
+    0 0 80px oklch(0.75 0.18 160 / 15%);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
