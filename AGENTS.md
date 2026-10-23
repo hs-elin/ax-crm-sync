@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Every Android upload trigger must pass the shared RecordingReadiness gate and send a validated immutable copy; quiet metadata plus finalized MP4 duration prevents early recording uploads.
+- Serialize scan workers and schedule unfinished-file rechecks separately from active work so filesystem events cannot interrupt an upload.

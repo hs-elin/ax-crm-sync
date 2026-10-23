@@ -26,7 +26,7 @@ class WatcherService : Service() {
 
         if (observers.isEmpty()) {
             for (dir in ScanWorker.RECORDING_DIRS) {
-                val observer = object : FileObserver(dir, CREATE or MOVED_TO or CLOSE_WRITE) {
+                val observer = object : FileObserver(dir, MOVED_TO or CLOSE_WRITE) {
                     override fun onEvent(event: Int, path: String?) {
                         if (path?.endsWith(".m4a", ignoreCase = true) == true) {
                             UploadScheduler.scanNow(applicationContext)

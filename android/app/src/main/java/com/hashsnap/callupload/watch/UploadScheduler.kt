@@ -15,6 +15,7 @@ object UploadScheduler {
 
     private const val PERIODIC_WORK = "recording_scan_periodic"
     private const val ONE_TIME_WORK = "recording_scan_now"
+    private const val RECHECK_WORK = "recording_scan_recheck"
 
     fun schedule(context: Context) {
         val constraints = Constraints.Builder()
@@ -33,8 +34,20 @@ object UploadScheduler {
     fun scanNow(context: Context) {
         WorkManager.getInstance(context).enqueueUniqueWork(
             ONE_TIME_WORK,
-            ExistingWorkPolicy.REPLACE,
+            ExistingWorkPolicy.KEEP,
             OneTimeWorkRequestBuilder<ScanWorker>().build(),
+        )
+    }
+
+    fun recheckLater(context: Context) {
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            RECHECK_WORK,
+            ExistingWorkPolicy.APPEND_OR_REPLACE,
+            OneTimeWorkRequestBuilder<ScanWorker>()
+                .setInitialDelay(RecordingReadiness.QUIET_PERIOD_MS, TimeUnit.MILLISECONDS)
+                .setConstraints(Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .build(),
         )
     }
 }
