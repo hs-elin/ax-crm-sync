@@ -98,17 +98,20 @@ class ScanWorker(
                     continue
                 }
                 if (!context.enabled) return@withContext Result.success()
-            dao.update(record.filePath, "uploading", record.attempts, null, System.currentTimeMillis())
-            when (val result = Uploader.upload(context, uploadFile, record.identifier, record.recordedAt)) {
-                is Uploader.Result.Ok -> {
-                    dao.update(record.filePath, "done", record.attempts + 1, null, System.currentTimeMillis())
-                    Notifier.notifySuccess(context, record.fileName)
+                dao.update(record.filePath, "uploading", record.attempts, null, System.currentTimeMillis())
+                when (val result = Uploader.upload(context, uploadFile, record.identifier, record.recordedAt)) {
+                    is Uploader.Result.Ok -> {
+                        dao.update(record.filePath, "done", record.attempts + 1, null, System.currentTimeMillis())
+                        Notifier.notifySuccess(context, record.fileName)
+                    }
+                    is Uploader.Result.Fail -> {
+                        dao.update(record.filePath, "failed", record.attempts + 1, result.message, System.currentTimeMillis())
+                        Notifier.notifyFailure(context, record.fileName, result.message)
+                    }
                 }
-                is Uploader.Result.Fail -> {
-                    dao.update(record.filePath, "failed", record.attempts + 1, result.message, System.currentTimeMillis())
-                    Notifier.notifyFailure(context, record.fileName, result.message)
-                }
-            }
+            } catch (error: java.io.IOException) {
+                dao.update(record.filePath, "failed", record.attempts + 1,
+                    error.message ?: "녹음 파일 복사 실패", System.currentTimeMillis())
             } finally {
                 temporaryDir.deleteRecursively()
             }
