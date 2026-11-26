@@ -21,7 +21,7 @@ class WatcherService : Service() {
         Notifier.ensureChannel(this)
         startForeground(
             Notifier.FOREGROUND_ID,
-            Notifier.foregroundNotification(this, "통화 녹음 폴더를 감시 중입니다"),
+            Notifier.foregroundNotification(this, "새 통화 녹음 파일을 확인하고 있습니다"),
         )
 
         if (observers.isEmpty()) {
