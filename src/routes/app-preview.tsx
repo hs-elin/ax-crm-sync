@@ -68,7 +68,7 @@ const NOTES: Record<TabId, { title: string; lines: string[] }> = {
       "녹음이 올라가면 '녹음 업로드 완료' 알림이 뜹니다.",
       "실패하면 '자동 재시도 예정' 알림이 떠서 확인만 하면 됩니다.",
       "알림을 누르면 이 앱 화면이 열립니다.",
-      "백그라운드에서 계속 새 녹음을 확인한다는 상시 알림도 함께 표시됩니다.",
+      "자동 업로드가 켜져 있고 새 녹음을 확인하고 있다는 상시 알림도 함께 표시됩니다.",
     ],
   },
 };
@@ -456,7 +456,7 @@ function NotificationShade() {
     },
     {
       title: "통화 녹음 자동 업로드",
-      body: "새 통화 녹음 파일을 확인하고 있습니다",
+      body: "자동 업로드 켜짐 · 새 녹음 확인 중",
       icon: UploadCloud,
       tint: "text-md-on-surface-variant",
     },
