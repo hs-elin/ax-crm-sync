@@ -82,6 +82,13 @@ function DownloadPage() {
             설치 전 휴대폰 설정에서 "출처를 알 수 없는 앱 설치"를 허용해 주세요.
             설치 후에는 설치 안내 페이지의 3단계(권한 허용·토큰 입력)를 따라주세요.
           </p>
+
+          <p className="mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+            <strong className="text-foreground">注意:</strong> 지금 올라 있는 APK는
+            "녹음이 끝나기 전에 파일을 보내는" 옛버전입니다. GitHub Actions에서 새로
+            빌드한 app-debug.apk로 이 파일을 교체하기 전까지는 이 구버전이
+            다운로드됩니다.
+          </p>
         </section>
 
         {/* Right: QR card */}

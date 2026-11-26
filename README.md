@@ -1,6 +1,9 @@
-# HS CRM Android Recording
+# 해시스냅 통화 녹음 자동 업로드
 
-@project:10278265-ca49-44d5-a463-49b585a8caf7:"HS CRM [Live TKO]" 연결할수있게 안드로이드 앱을 만들건데 너랑하고싶어
+삼성 법인폰의 통화 녹음을 감시해 녹음이 끝난 뒤 HS CRM 수신 API로 자동 전송하는
+안드로이드 앱입니다. 앱 소스코드는 `android/`에, 자동 빌드 설정은
+`.github/workflows/android-apk.yml`에, 설치 안내·다운로드 웹페이지는 `src/`에
+있습니다.
 
 This project was built with [Lovable](https://lovable.dev).
 

@@ -196,7 +196,7 @@ function GuidePage() {
           <div className="grid gap-2">
             {[
               { icon: FolderSearch, text: "통화가 끝나면 삼성 전화 앱이 녹음 파일을 자동 저장" },
-              { icon: Zap, text: "앱이 새 파일을 즉시 감지 (최대 15분 내 자동 확인)" },
+              { icon: Zap, text: "앱이 새 파일을 감지한 뒤, 녹음이 끝나고 파일이 완성될 때까지 기다렸다가 전송 (최대 15분 내 자동 확인)" },
               { icon: UploadCloud, text: "파일명의 전화번호·시각과 함께 CRM으로 전송" },
               { icon: CheckCircle2, text: "CRM에서 자동 전사·AI 요약·고객 매칭 — 성공/실패는 폰 알림으로 확인" },
             ].map(({ icon: Icon, text }) => (
